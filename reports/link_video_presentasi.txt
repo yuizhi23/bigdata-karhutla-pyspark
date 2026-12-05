@@ -1,0 +1,14 @@
+TAUTAN VIDEO PRESENTASI & DEMO MIDTERM PROJECT BIG DATA
+Mata Kuliah : Big Data and Artificial Intelligence
+Kelas       : S1 Informatika, Telkom University
+Kelompok    : lancar
+Anggota     :
+  1. Yukie Ramadhani Kiyoshi (103012300093)
+  2. Irham Muhammad Hamzah   (103012330077)
+
+Judul Proyek:
+End-to-End Big Data Analytics with PySpark: Analisis Hotspot Karhutla di Indonesia (NASA FIRMS VIIRS S-NPP 375 m)
+
+Link Video Presentasi & Demonstrasi (YouTube):
+https://youtu.be/pmHYAHi5440
+

@@ -1,0 +1,29 @@
+# Git Ignore for Big Data Project: NASA FIRMS Karhutla Analytics
+
+# Python & Virtual Environment
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# macOS System Files
+.DS_Store
+._*
+
+# Scratch & Logs
+scratch/
+*.log
+metastore_db/
+derby.log
+
+# Raw data & archives (exceeds GitHub 100MB limit; see README.md for download steps)
+data/raw/*.csv
+*.zip
+
+# Duplicate submission archive folder
+Midterm_BigData_Kelompok_lancar/

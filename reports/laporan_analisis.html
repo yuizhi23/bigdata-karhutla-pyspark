@@ -1,0 +1,357 @@
+E<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Midterm Project Big Data & AI - Kelompok lancar</title>
+<style>
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #1e293b;
+        background-color: #f8fafc;
+        margin: 0;
+        padding: 30px 15px;
+    }
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #ffffff;
+        padding: 40px 60px;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 { color: #1a365d; font-size: 22px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-top: 0; }
+    h2 { color: #2b6cb0; font-size: 16px; margin-top: 4px; }
+    h3 { color: #1e293b; font-size: 15px; border-left: 4px solid #3182bd; padding-left: 8px; margin-top: 25px; }
+    h4 { color: #334155; font-size: 13.5px; margin-top: 18px; }
+    p, li { font-size: 13px; color: #334155; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 11.5px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; }
+    th { background-color: #f1f5f9; color: #0f172a; font-weight: 600; }
+    tr:nth-child(even) { background-color: #f8fafc; }
+    blockquote { background: #f0fdf4; border-left: 4px solid #16a34a; margin: 12px 0; padding: 10px 14px; font-style: italic; color: #166534; font-size: 12.5px; }
+    code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; color: #b91c1c; }
+    pre { background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 11px; line-height: 1.4; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    img { max-width: 95%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin: 12px auto; display: block; }
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; padding: 0; max-width: 100%; }
+        h1, h2, h3, h4 { page-break-after: avoid; }
+        table, figure, img { page-break-inside: avoid; }
+    }
+
+</style>
+</head>
+<body>
+<div class="container">
+<h1>LAPORAN MIDTERM PROJECT: BIG DATA AND ARTIFICIAL INTELLIGENCE</h1>
+<h2>End-to-End Big Data Analytics with PySpark: From Data Understanding to Evidence-Based Insights</h2>
+<p><strong>Kelompok</strong>: lancar<br />
+<strong>Anggota Tim</strong>:<br />
+1. <strong>YUKIE RAMADHANI KIYOSHI</strong> (NIM: 103012300093)<br />
+2. <strong>IRHAM MUHAMMAD HAMZAH</strong> (NIM: 103012330077)<br />
+<strong>Topik</strong>: Analisis Pola Temporal dan Spasial Hotspot Kebakaran Hutan dan Lahan (Karhutla) di Indonesia dari Data Satelit NASA FIRMS (VIIRS S-NPP 375 m)<br />
+<strong>Program Studi</strong>: S1 Informatika, Telkom University<br />
+<strong>Pengguna Hasil</strong>: Badan Penanggulangan Bencana Daerah (BPBD) &amp; Kementerian Lingkungan Hidup dan Kehutanan (KLHK)  </p>
+<hr />
+<h3>RINGKASAN EKSEKUTIF</h3>
+<p>Kebakaran hutan dan lahan (karhutla) di Indonesia merupakan bencana lingkungan dan sosio-ekologis berulang dengan dampak lintas batas (<em>transboundary haze</em>). Proyek ini membangun pipeline analitik Big Data berbasis <strong>Apache Spark (PySpark 3.5.9)</strong> dan <strong>Spark SQL</strong> untuk menganalisis <strong>4.537.925 rekaman deteksi titik panas satelit NASA FIRMS</strong> (sensor VIIRS S-NPP 375 m) rentang 1 Januari 2019 hingga 26 Oktober 2026. Melalui pemrosesan terdistribusi lokal pada format kolumnar Parquet, dilakukan pembersihan data yang mereduksi derau non-vegetasi dan anomali termal di luar wilayah NKRI, menghasilkan <strong>1.689.751 titik karhutla Indonesia tervalidasi</strong>. Analisis lanjutan mengungkap bahwa <strong>Kalimantan (42,38%)</strong> dan <strong>Sumatera (22,05%)</strong> merupakan dua episentrum utama, dengan puncak musiman mematikan pada bulan <strong>Agustus hingga Oktober</strong> yang dipicu anomali kemarau El Niño. Dihasilkan segmentasi <strong>278 sel grid spasial berisiko ekstrem (Kuadran 1)</strong> dengan prioritas absolut di <strong>Ogan Komering Ilir (Sumatera Selatan)</strong> dan <strong>Kalimantan Tengah</strong>, yang dapat langsung dijadikan basis operasional patroli darat Manggala Agni dan pengerahan helikopter <em>water bombing</em> KLHK.</p>
+<hr />
+<h3>1. PENDAHULUAN &amp; PERTANYAAN ANALITIK</h3>
+<h4>1.1 Latar Belakang Masalah</h4>
+<p>Karakteristik tanah gambut tebal di Sumatera dan Kalimantan yang mengalami degradasi hidrologis menyebabkan karhutla di Indonesia menghasilkan emisi karbon masif dan sulit dipadamkan jika telah menjalar di bawah permukaan (<em>subsurface smoldering</em>). Mengingat keterbatasan personel dan armada patroli, pemerintah memerlukan sistem pemantauan berbasis bukti (<em>evidence-based policy</em>) yang mampu mengidentifikasi secara presisi <strong>kapan</strong> kesiapsiagaan darurat harus dimobilisasi dan <strong>di mana</strong> intervensi lapangan harus diprioritaskan.</p>
+<h4>1.2 Pertanyaan Analitik</h4>
+<ul>
+<li><strong>Pertanyaan Utama</strong>: Bagaimana pola temporal dan spasial hotspot karhutla di Indonesia, serta kapan dan di mana risikonya memuncak?</li>
+<li><strong>Pertanyaan Turunan</strong>:</li>
+<li>Wilayah (kelompok pulau dan sel grid 0,5°) mana yang menyumbang hotspot terbanyak dan memiliki akumulasi energi termal terbesar?</li>
+<li>Bulan apa puncak musiman karhutla terjadi, dan bagaimana variabilitasnya antar tahun (efek anomali iklim El Niño vs La Niña)?</li>
+<li>Apakah hotspot dengan tingkat keyakinan tinggi (<em>high confidence</em>) dan energi radiatif besar (<em>Fire Radiative Power - FRP</em>) terkonsentrasi pada wilayah atau waktu tertentu?</li>
+</ul>
+<hr />
+<h3>2. PROVENANCE DATA &amp; METADATA</h3>
+<h4>2.1 Identitas dan Asal Usul Dataset (Data Provenance)</h4>
+<p>Data diperoleh melalui pengunduhan arsip resmi NASA FIRMS (<em>Fire Information for Resource Management System</em>):
+- <strong>Sumber</strong>: NASA FIRMS Archive Download
+- <strong>Download ID</strong>: <code>831908</code>
+- <strong>Data Source</strong>: <code>suomi-viirs-c2</code> (VIIRS Suomi National Polar-orbiting Partnership, resolusi spasial 375 m)
+- <strong>Bounding Box Regional</strong>: Bujur 90,9° BT s/d 153,1° BT, Lintang 15,0° LS s/d 11,3° LU
+- <strong>Rentang Tanggal Permintaan</strong>: 2019-01-01 s/d 2026-10-27
+- <strong>Rentang Tanggal Sebenarnya pada Data</strong>: <strong>2019-01-01 s/d 2026-10-26</strong> (rekaman satelit membutuhkan jeda agregasi harian)
+- <strong>Waktu &amp; Tanggal Akses Unduh</strong>: 27 Oktober 2026
+- <strong>Lokasi Penyimpanan Mentah</strong>: <code>data/raw/</code>
+  - <code>fire_archive_SV-C2_831908.csv</code> (286.41 MB; 3.676.003 baris data; periode 2019-01-01 s/d 2026-06-30; 15 kolom)
+  - <code>fire_nrt_SV-C2_831908.csv</code> (69.36 MB; 861.922 baris data; periode 2026-07-01 s/d 2026-10-26; 14 kolom)
+- <strong>Lisensi dan Sitasi</strong>:</p>
+<blockquote>
+<p><em>"We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of the NASA Earth Observing System Data and Information System (EOSDIS). NASA FIRMS Archive Download ID: 831908, sensor VIIRS Suomi-NPP 375m (suomi-viirs-c2)."</em></p>
+</blockquote>
+<h4>2.2 Keterbatasan Awal Data</h4>
+<ol>
+<li><strong>Cakupan Bounding Box Regional</strong>: Bounding box mencakup sebagian daratan dan perairan negara tetangga (Malaysia, Singapura, Brunei, Timor Leste, Papua Nugini, dan kawasan savana Australia Utara).</li>
+<li><strong>Perbedaan Status NRT vs Standar Sains</strong>: Data terbaru (1 Juli – 26 Oktober 2026) berstatus <em>Near Real-Time (NRT)</em> tanpa kolom <code>type</code> dan diganti produk standar sains dengan jeda sekitar 5 bulan pasca kalibrasi ulang.</li>
+<li><strong>Tahun 2026 Bersifat Parsial</strong>: Tahun 2026 belum tuntas (hanya sampai 26 Oktober 2026), sehingga analisis komparatif harus disetarakan pada periode bulan yang sama (Januari–Oktober).</li>
+</ol>
+<hr />
+<h3>3. DATA DICTIONARY &amp; KARAKTERISASI 5V BIG DATA</h3>
+<h4>3.1 Data Dictionary Resmi</h4>
+<table>
+<thead>
+<tr>
+<th>Nama Kolom</th>
+<th>Tipe PySpark</th>
+<th>Satuan</th>
+<th>Deskripsi &amp; Interpretasi Fisis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>latitude</code></td>
+<td><code>DoubleType</code></td>
+<td>Derajat (°)</td>
+<td>Lintang pusat piksel deteksi anomali termal (-15,0° s/d 11,3°)</td>
+</tr>
+<tr>
+<td><code>longitude</code></td>
+<td><code>DoubleType</code></td>
+<td>Derajat (°)</td>
+<td>Bujur pusat piksel deteksi anomali termal (90,9° s/d 153,1°)</td>
+</tr>
+<tr>
+<td><code>brightness</code></td>
+<td><code>DoubleType</code></td>
+<td>Kelvin (K)</td>
+<td>Suhu kecerahan channel inframerah gelombang menengah I4 (3,74–4,02 µm)</td>
+</tr>
+<tr>
+<td><code>scan</code>, <code>track</code></td>
+<td><code>DoubleType</code></td>
+<td>Kilometer (km)</td>
+<td>Dimensi piksel sepanjang pemindaian (<em>cross-track</em>) dan lintasan orbit (<em>along-track</em>)</td>
+</tr>
+<tr>
+<td><code>acq_date</code></td>
+<td><code>DateType</code></td>
+<td>YYYY-MM-DD</td>
+<td>Tanggal kalender akuisisi satelit (UTC)</td>
+</tr>
+<tr>
+<td><code>acq_time</code></td>
+<td><code>StringType</code></td>
+<td>HHMM (UTC)</td>
+<td>Waktu akuisisi dalam format 24 jam UTC (mis. <code>0408</code> = 11:08 WIB)</td>
+</tr>
+<tr>
+<td><code>confidence</code></td>
+<td><code>StringType</code></td>
+<td>Kategori</td>
+<td>Tingkat keyakinan algoritma: <code>l</code> (low), <code>n</code> (nominal), <code>h</code> (high). <strong>Bukan numerik!</strong></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>StringType</code></td>
+<td>-</td>
+<td>Versi algoritma: <code>2</code> (Standar Sains) atau <code>2.0NRT</code> (Near Real-Time)</td>
+</tr>
+<tr>
+<td><code>bright_t31</code></td>
+<td><code>DoubleType</code></td>
+<td>Kelvin (K)</td>
+<td>Suhu kecerahan channel termal I5 (11,45 µm) untuk estimasi tutupan awan</td>
+</tr>
+<tr>
+<td><code>frp</code></td>
+<td><code>DoubleType</code></td>
+<td>MegaWatt (MW)</td>
+<td><em>Fire Radiative Power</em> (laju pelepasan energi termal radiatif api aktif)</td>
+</tr>
+<tr>
+<td><code>daynight</code></td>
+<td><code>StringType</code></td>
+<td>Kategori</td>
+<td>Penanda waktu lintasan: Siang (<code>D</code>) atau Malam (<code>N</code>)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>IntegerType</code></td>
+<td>Kode</td>
+<td>Sumber anomali: <code>0</code>=vegetation, <code>1</code>=volcano, <code>2</code>=static land, <code>3</code>=offshore (NULL di NRT)</td>
+</tr>
+</tbody>
+</table>
+<h4>3.2 Evaluasi Kritis 5V Big Data Berbasis Bukti</h4>
+<ol>
+<li><strong>Volume</strong>: Total data mentah mencapai <strong>4.537.925 baris</strong> (355.22 MB CSV), termampatkan menjadi <strong>97.08 MB Parquet Snappy</strong> (reduksi 72.71%). Skala data ini tidak dapat diolah secara interaktif oleh spreadsheet desktop standar.</li>
+<li><strong>Variety</strong>: Data berstruktur tabular yang memadukan dimensi geospasial kontinu, deret waktu diskret, fisika termal radiometri, dan kategori kualitatif.</li>
+<li><strong>Velocity</strong>: Meskipun satelit VIIRS mengumpulkan data secara kontinu dengan orbit harian dan latensi NRT ~3 jam, pemrosesan pada proyek ini bersifat <strong>Batch Analytics</strong>, bukan stream real-time. Klaim streaming tidak digunakan karena berkas dianalisis sebagai unduhan arsip historis statis.</li>
+<li><strong>Veracity</strong>:</li>
+<li>100% lengkap pada 15 atribut utama; 861.922 missing khusus pada kolom <code>type</code> data NRT.</li>
+<li>Hotspot hanyalah indikasi suhu piksel satelit, <strong>bukan luas hektar terbakar dan bukan tingkat ketebalan asap</strong>.</li>
+<li>Ditemukan derau anomali berupa suar gas lepas pantai (48.066 titik) dan gunung berapi (24.638 titik).</li>
+<li><strong>Value</strong>: Menyediakan bukti kuantitatif bagi BPBD dan KLHK untuk menentukan zonasi siaga darurat, optimalisasi anggaran patroli, dan penjadwalan Teknologi Modifikasi Cuaca (TMC).</li>
+</ol>
+<hr />
+<h3>4. ARSITEKTUR DATA &amp; PERBANDINGAN KOMPARATIF</h3>
+<h4>4.1 Desain Arsitektur Data Pipeline</h4>
+<pre><code>[NASA FIRMS Archive &amp; NRT CSV] 
+       │
+       ▼
+[Ingestion: PySpark StructType Eksplisit &amp; Unifikasi]
+       │
+       ▼
+[Storage: Local Lakehouse Parquet terpartisi 'year' (Snappy)]
+       │
+       ▼
+[Processing: Data Cleaning, Deduplikasi, Filter Spasial NKRI &amp; Feature Engineering]
+       │
+       ▼
+[Storage Bersih: data/processed/fire_clean_parquet terpartisi 'year' &amp; 'island_group']
+       │
+       ▼
+[Analytics: Spark SQL &amp; PySpark Window Functions, Indeks Musiman, Kuadran Risiko]
+       │
+       ▼
+[Output: Evidence-Based Insights &amp; Peta Zonasi Prioritas BPBD/KLHK]
+</code></pre>
+<h4>4.2 Perbandingan Komparatif: SQL vs NoSQL dan Data Warehouse vs Data Lake</h4>
+<ul>
+<li><strong>SQL / Relasional-Kolumnar vs NoSQL</strong>: Format kolumnar Parquet dan Spark SQL jauh lebih efisien untuk analisis OLAP (<em>Online Analytical Processing</em>) masif dibandingkan basis data dokumen NoSQL (MongoDB/Cassandra). NoSQL menyimpan redundansi nama kunci (<em>key names</em>) per baris yang memperbesar ukuran disk dan lambat dalam operasi pemindaian kolom (<em>column scan</em>).</li>
+<li><strong>Data Warehouse vs Data Lake</strong>: Pendekatan <strong>Data Lakehouse Lokal (Parquet + Apache Spark)</strong> dipilih karena menghindari ketergantungan pada lisensi server basis data komersial (<em>vendor lock-in</em>), mendukung format terbuka standar industri, dan memungkinkan eksekusi analitik statistik terdistribusi secara <em>self-contained</em> pada komputer lokal penguji.</li>
+</ul>
+<hr />
+<h3>5. PREPROCESSING DATA, AUDIT REKAMAN, &amp; QUALITY GATES</h3>
+<h4>5.1 Tahapan Transformasi &amp; Pembersihan</h4>
+<ol>
+<li><strong>Eliminasi Anomali Fisik</strong>: Menghapus 1 rekaman dengan nilai <code>bright_t31 &lt;= 0.0 K</code> akibat galat transmisi sensor.</li>
+<li><strong>Deduplikasi Spatiotemporal</strong>: Menghapus 1 rekaman duplikat identik pada koordinat dan waktu lintasan yang sama.</li>
+<li><strong>Penyaringan Tipe Sumber Api (<em>Type Filtering</em>)</strong>: Mengisolasi tipe kebakaran vegetasi (<code>type=0</code>) dan mempertahankan data NRT (dengan asumsi status NRT), mengeliminasi <strong>160.223 titik non-vegetasi</strong> (vulkanik, industri darat, gas flaring lepas pantai).</li>
+<li><strong>Penyaringan Spasial Kepulauan Indonesia</strong>: Menerapkan batas wilayah kelompok pulau utama Indonesia:</li>
+<li>Sumatera: 6° LU s/d 6° LS, 95° s/d 106° BT</li>
+<li>Kalimantan: 4,5° LU s/d 4,5° LS, 108,5° s/d 119,5° BT</li>
+<li>Jawa &amp; Bali - Nusa Tenggara: 5,5° s/d 11° LS, 105° s/d 126° BT</li>
+<li>Sulawesi: 2,5° LU s/d 6° LS, 118,5° s/d 125,5° BT</li>
+<li>Maluku: 3° LU s/d 9° LS, 125,5° s/d 135° BT</li>
+<li>Papua: 1,5° LU s/d 9,5° LS, 130° s/d 141° BT</li>
+<li>Mengeliminasi <strong>2.687.949 rekaman</strong> yang berada di luar NKRI (terutama savana Australia Utara dan laut bebas).</li>
+</ol>
+<h4>5.2 Tabel Audit Perubahan Rekaman Data</h4>
+<table>
+<thead>
+<tr>
+<th>Tahap Transformasi</th>
+<th>Rekaman Sesudah</th>
+<th>Delta Tereliminasi</th>
+<th>Alasan Metodologis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Data Mentah Awal</strong></td>
+<td>4.537.925</td>
+<td>0</td>
+<td>Titik api awal di seluruh bounding box regional</td>
+</tr>
+<tr>
+<td><strong>1. Filter Anomali Suhu (<code>bright_t31 &lt;= 0</code>)</strong></td>
+<td>4.537.924</td>
+<td>1</td>
+<td>Galat fisik sensor (suhu &lt;= 0 Kelvin mustahil)</td>
+</tr>
+<tr>
+<td><strong>2. Deduplikasi Spatiotemporal</strong></td>
+<td>4.537.923</td>
+<td>1</td>
+<td>Menghapus rekaman observasi ganda</td>
+</tr>
+<tr>
+<td><strong>3. Filter Tipe Sumber Api</strong></td>
+<td>4.377.700</td>
+<td>160.223</td>
+<td>Menghapus gunung berapi, anjungan minyak, dan industri</td>
+</tr>
+<tr>
+<td><strong>4. Filter Spasial Wilayah Indonesia</strong></td>
+<td><strong>1.689.751</strong></td>
+<td>2.687.949</td>
+<td>Mengisolasi wilayah berdaulat kepulauan Indonesia</td>
+</tr>
+</tbody>
+</table>
+<h4>5.3 Hasil Quality Checks (Quality Gate)</h4>
+<ul>
+<li><strong>QC 1 (Deduplikasi)</strong>: Total 1.689.751 baris == Distinct(lat, lon, date, time) → <strong>PASS (LULUS)</strong></li>
+<li><strong>QC 2 (Batas Wilayah)</strong>: Jumlah titik di luar batas NKRI = 0 → <strong>PASS (LULUS)</strong></li>
+<li><strong>QC 3 (Domain Fisik &amp; Waktu)</strong>: FRP &gt;= 0, T31 &gt; 0, Tanggal &lt;= 2026-10-27, Timestamp valid → <strong>PASS (LULUS)</strong></li>
+<li><strong>QC 4 (Integritas Tipe)</strong>: Rekaman dengan tipe non-vegetasi (1, 2, 3) = 0 → <strong>PASS (LULUS)</strong></li>
+</ul>
+<hr />
+<h3>6. HASIL OPERASI PYSPARK, SPARK SQL, &amp; BENCHMARK WAKTU</h3>
+<h4>6.1 Validasi Komparasi Spark SQL vs DataFrame API</h4>
+<p>Dua pertanyaan analitik diuji secara independen menggunakan Spark SQL dan PySpark DataFrame API:
+1. <em>Ranking Kerawanan Pulau pada Puncak El Niño 2019</em>:
+   - Hasil Kalimantan (181.225 titik, avg FRP 8.55 MW), Sumatera (144.493 titik, avg FRP 8.56 MW), Jawa-NT (63.793 titik).
+   - Selisih baris (DataFrame API minus Spark SQL): <strong>0 (100% Identik)</strong>.
+2. <em>Top 5 Grid Spasial dengan Akumulasi FRP Terbesar</em>:
+   - Hasil Grid <code>-3.5_105.0</code> (Sumatera: 29.852 titik, 262.209,84 MW FRP), <code>-2.0_103.5</code> (Sumatera: 12.549 titik, 204.343,16 MW), <code>-2.0_110.0</code> (Kalimantan: 23.304 titik, 202.469,04 MW).
+   - Selisih baris: <strong>0 (100% Identik)</strong>.</p>
+<h4>6.2 Benchmark Waktu Komputasi Rigor</h4>
+<p>Diuji dengan 3 kali pengulangan konsisten:
+- <strong>Pipeline 1 (Agregasi Grid &amp; Sorting)</strong>: Iterasi 1 = 0,4354s (<em>cold start</em>), Iterasi 2 = 0,3328s, Iterasi 3 = 0,3182s (<em>best warm</em>). Rata-rata: <strong>0,3621 detik</strong>.
+- <strong>Pipeline 2 (Window Partition &amp; Dense Ranking)</strong>: Iterasi 1 = 0,2257s, Iterasi 2 = 0,1365s, Iterasi 3 = 0,1333s (<em>best warm</em>). Rata-rata: <strong>0,1652 detik</strong>.
+- <strong>Analisis Keterbatasan Pengukuran</strong>: Iterasi pertama selalu lebih lambat akibat inisialisasi <em>JVM runtime</em>, kompilasi <em>Catalyst Optimizer Whole-Stage CodeGen</em>, dan pemuatan blok Parquet dari disk fisik. Pemuatan berulang terakselerasi drastis berkat <em>OS page cache</em> dan eksekusi terkompilasi Spark.</p>
+<hr />
+<h3>7. TEMUAN ANALISIS UTAMA BERBASIS BUKTI</h3>
+<h4>TEMUAN 1: Konsentrasi Spasial Ekstrem di Kalimantan dan Sumatera</h4>
+<ul>
+<li><strong>Bukti Empiris</strong>: Dari 1.689.751 titik karhutla bersih di Indonesia, <strong>Kalimantan menyumbang 716.035 titik (42,38%)</strong> dan <strong>Sumatera menyumbang 372.561 titik (22,05%)</strong>. Dua pulau ini menguasai <strong>64,43%</strong> dari total anomali kebakaran nasional.</li>
+<li><strong>Zonasi Mikro</strong>: Berdasarkan segmentasi kuadran risiko grid 0,5°, terdapat <strong>278 grid sel kritis (Kuadran 1)</strong> yang mencakup 79,87% total kebakaran nasional. Grid paling berbahaya di Indonesia berada di koordinat <code>grid_id = -3.5_105.0</code> (Kabupaten Ogan Komering Ilir, Sumatera Selatan) dengan akumulasi <strong>29.852 titik panas</strong> dan total energi <strong>262.209,84 MegaWatt FRP</strong>.</li>
+</ul>
+<h4>TEMUAN 2: Dinamika Musiman Ekuatorial Ganda di Sumatera vs Monomodal di Kalimantan</h4>
+<ul>
+<li><strong>Bukti Empiris (Indeks Musiman Bulanan - MSI)</strong>:</li>
+<li><strong>Kalimantan</strong>: Memiliki pola musiman tunggal (<em>monomodal</em>) yang teramat tajam pada bulan <strong>September (MSI = 504.4)</strong>, di mana kejadian kebakaran mencapai <strong>5 kali lipat</strong> di atas rata-rata normal tahunan.</li>
+<li><strong>Sumatera</strong>: Memperlihatkan pola musiman ganda (<em>bimodal</em>), yaitu puncak minor pada <strong>Februari–Maret (MSI = 50.6 s/d 86.6)</strong> di pesisir Riau, dan puncak utama masif pada <strong>September–Oktober (MSI = 353.7 s/d 286.2)</strong> di wilayah gambut Sumatera Bagian Selatan.</li>
+<li><strong>Jawa, Bali, Nusa Tenggara, dan Papua</strong>: Puncak kerawanan bergeser lebih lambat pada <strong>Oktober (MSI = 370.7 s/d 464.5)</strong> akibat keterlambatan monsun hujan di belahan bumi selatan.</li>
+</ul>
+<h4>TEMUAN 3: Korelasi Signifikan Tingkat Keyakinan (<em>Confidence</em>) terhadap Intensitas Energi Termal (<em>FRP</em>)</h4>
+<ul>
+<li><strong>Bukti Empiris</strong>: Pengujian distribusi statistik membuktikan bahwa kategori <em>High Confidence (<code>h</code>)</em> melepaskan rata-rata energi radiatif sebesar <strong>20,37 MegaWatt (median 13,72 MW)</strong>, hampir <strong>tiga kali lipat</strong> lebih tinggi dibandingkan kategori <em>Nominal Confidence (<code>n</code>)</em> yang memiliki rata-rata <strong>7,09 MW (median 4,63 MW)</strong>. Titik dengan keyakinan tinggi mencerminkan kebakaran aktif skala besar yang meluas di atas lahan kering dan gambut.</li>
+</ul>
+<h4>TEMUAN 4: Modulasi Masif Fenomena Iklim Global (El Niño vs La Niña)</h4>
+<ul>
+<li><strong>Bukti Empiris (Periode Seragam Januari–Oktober)</strong>:</li>
+<li>Tahun kemarau ekstrem El Niño 2019 menghasilkan <strong>395.289 titik</strong> karhutla di Indonesia.</li>
+<li>Sebaliknya, periode basah La Niña (2020–2022) menekan kebakaran hingga titik terendah (<strong>48.382 titik pada 2022</strong>, penurunan 87,7% dibanding 2019).</li>
+<li>Rebound signifikan terjadi pada kemarau El Niño moderat 2023 (<strong>222.400 titik</strong>, +359% dari 2022).</li>
+</ul>
+<hr />
+<h3>8. KETERBATASAN STUDI</h3>
+<ol>
+<li><strong>Hotspot Bukan Luas Hektar Terbakar (<em>Burned Area</em>)</strong>:
+   Hotspot satelit VIIRS mendeteksi anomali suhu pancaran termal piksel beresolusi 375 m. Satu piksel deteksi dapat dipicu oleh kobaran kecil bersuhu sangat tinggi atau area luas bersuhu sedang, dan kebakaran gambut bawah permukaan (<em>subsurface peat fire</em>) yang tidak memancarkan radiasi termal ke atmosfer dapat luput dari deteksi (<em>false negative</em>).</li>
+<li><strong>Keterbatasan Pengamatan Optik Akibat Tutupan Awan</strong>:
+   Instrumen radiometer optik inframerah tidak dapat menembus tutupan awan konvektif tebal atau asap kebakaran pekat (<em>heavy smoke plume</em>), sehingga jumlah hotspot pada hari-hari hujan lebat atau kabut asap ekstrem cenderung <em>underestimated</em>.</li>
+<li><strong>Karakteristik Data Parsial &amp; NRT Tahun 2026</strong>:
+   Data tahun 2026 berstatus Near Real-Time (NRT) dan bersifat parsial hingga 26 Oktober 2026. Produk NRT belum mengalami koreksi sains akhir dan belum memiliki klasifikasi tipe vegetasi, sehingga interpretasi tahun 2026 harus diperlakukan sebagai estimasi awal operasional.</li>
+</ol>
+<hr />
+<h3>9. REKOMENDASI EVIDENCE-BASED UNTUK BPBD &amp; KLHK</h3>
+<ol>
+<li><strong>Jadwal Bertahap Penetapan Status Siaga Darurat Karhutla</strong>:</li>
+<li><strong>Sumatera (Riau)</strong>: Penetapan Siaga Darurat Fase 1 harus dimulai sejak <strong>akhir Januari hingga Maret</strong>, disusul Fase 2 pada <strong>Juli hingga Oktober</strong> (Sumatera Bagian Selatan).</li>
+<li><strong>Kalimantan</strong>: Mobilisasi penuh posko siaga darurat harus dimulai efektif sejak <strong>1 Juli</strong>, dengan konsentrasi operasi tertinggi pada <strong>Agustus dan September</strong>.</li>
+<li><strong>Papua dan Jawa-Nusa Tenggara</strong>: Kesiapsiagaan diperpanjang hingga <strong>akhir Oktober dan November</strong>.</li>
+<li><strong>Penempatan Posko Patroli Manggala Agni Berbasis Grid Kuadran 1</strong>:
+   Mengalihkan sistem patroli acak menjadi patroli terfokus pada <strong>278 sel grid Kuadran 1</strong>, dengan prioritas utama pangkalan di <strong>Kabupaten Ogan Komering Ilir (Sumsel)</strong> dan koridor <strong>Pulang Pisau – Kotawaringin Timur (Kalteng)</strong>.</li>
+<li><strong>Protokol Operasi Water Bombing Berbasis Flag <code>High Confidence</code> &amp; <code>FRP &gt; 50 MW</code></strong>:
+   Armada helikopter pemadam udara (<em>water bombing</em>) harus diprioritaskan secara ketat untuk merespons titik panas dengan indikator <code>confidence == 'h'</code> dan nilai <code>FRP &gt;= 50 MW</code> dalam tempo kurang dari 2 jam pasca-deteksi satelit guna mencegah api menjalar ke lapisan gambut dalam.</li>
+<li><strong>Intervensi Pembasahan Gambut Menjelang Tahun Prediksi El Niño</strong>:
+   Ketika BMKG mengeluarkan peringatan dini El Niño (seperti 2019 dan 2023), KLHK dan Badan Restorasi Gambut dan Mangrove (BRGM) harus menginstruksikan penutupan sekat kanal (<em>canal blocking</em>) dan pembasahan intensif kubah gambut sebelum bulan Juli.</li>
+</ol>
+<hr />
+<p><em>Laporan proyek ini disusun dan diselesaikan secara kolaboratif oleh Kelompok lancar (Yukie Ramadhani Kiyoshi &amp; Irham Muhammad Hamzah) berdasarkan hasil analisis data riil menggunakan Apache Spark (PySpark 3.5.9) untuk memenuhi tugas Midterm Project mata kuliah Big Data and Artificial Intelligence (2026).</em></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Lampiran Individu & Deklarasi AI - Kelompok lancar</title>
+<style>
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.55;
+        color: #1e293b;
+        background-color: #f8fafc;
+        margin: 0;
+        padding: 30px 20px;
+    }
+    .container {
+        max-width: 860px;
+        margin: auto;
+        background: #ffffff;
+        padding: 45px 65px;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 { color: #1a365d; font-size: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 0; }
+    h2 { color: #2b6cb0; font-size: 15px; margin-top: 4px; }
+    h3 { color: #334155; font-size: 13.5px; border-left: 4px solid #3182bd; padding-left: 8px; margin-top: 22px; }
+    h4 { color: #475569; font-size: 13px; margin-top: 14px; }
+    p, li { font-size: 12px; color: #334155; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 11.5px; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; vertical-align: middle; }
+    th { background-color: #f1f5f9; color: #0f172a; font-weight: 600; text-align: center; }
+    tr:nth-child(even) { background-color: #f8fafc; }
+    code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; font-size: 11px; color: #b91c1c; }
+    td img { vertical-align: middle; }
+    ol { font-size: 12px; color: #334155; }
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; padding: 0; max-width: 100%; }
+        table, tr, td { page-break-inside: avoid; }
+    }
+
+</style>
+</head>
+<body>
+<div class="container">
+<h1>LAMPIRAN INDIVIDU: KONTRIBUSI ANGGOTA &amp; DEKLARASI PENGGUNAAN GENERATIVE AI</h1>
+<h2>Mata Kuliah: Big Data and Artificial Intelligence (Midterm Project)</h2>
+<p><strong>Topik</strong>: Analisis Pola Temporal dan Spasial Hotspot Karhutla di Indonesia dari Data Satelit NASA FIRMS (VIIRS S-NPP 375 m)<br />
+<strong>Institusi</strong>: S1 Informatika, Telkom University<br />
+<strong>Nama Kelompok</strong>: lancar  </p>
+<hr />
+<h3>BAGIAN A: FORMULIR KONTRIBUSI ANGGOTA TIM</h3>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama Mahasiswa</th>
+<th>NIM</th>
+<th>Peran Utama &amp; Tanggung Jawab dalam Proyek</th>
+<th>Persentase Kontribusi (%)</th>
+<th>Tanda Tangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>YUKIE RAMADHANI KIYOSHI</strong></td>
+<td>103012300093</td>
+<td>Inisiasi studi kasus dan perumusan pertanyaan analitik (BPBD &amp; KLHK), pengunduhan dan verifikasi data arsip NASA FIRMS, setup environment lokal (OpenJDK 17, PySpark 3.5.9 di macOS arm64), penulisan skrip ingestion dan skema StructType eksplisit (<code>01_ingestion.ipynb</code>), evaluasi karakteristik 5V Big Data dan desain arsitektur Lakehouse Parquet (<code>02_profile_architecture.ipynb</code>), perancangan pipeline preprocessing geospasial filter batas kepulauan Indonesia dan 4-tahap Quality Gate (<code>04_preprocessing_quality.ipynb</code>), serta penyusunan laporan tertulis bab metodologi dan arsitektur data.</td>
+<td>50%</td>
+<td><img src="ttd_yuki.png" height="42" alt="TTD Yuki"></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>IRHAM MUHAMMAD HAMZAH</strong></td>
+<td>103012330077</td>
+<td>Eksplorasi data awal (EDA) dan analisis statistik deskriptif terhadap 4,53 juta data mentah, pembuatan kode visualisasi analitik (tren tahunan, pola musiman, peta densitas spasial, dan komparasi iklim di folder <code>figures/</code>), implementasi PySpark DataFrame API dan penulisan query Spark SQL kompleks (<code>05_pyspark_sql_timing.ipynb</code>), pengujian waktu komputasi (benchmarking cold vs warm JVM 3x iterasi), analisis lanjutan indeks musiman (MSI) dan kuadran risiko spasial P75 (<code>06_advanced_analysis.ipynb</code>), serta perancangan slide presentasi dan video rekaman demonstrasi.</td>
+<td>50%</td>
+<td><img src="ttd_irham.png" height="42" alt="TTD Irham"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>BAGIAN B: DEKLARASI PENGGUNAAN AI GENERATIF (GENERATIVE AI DECLARATION)</h3>
+<p>Sesuai dengan prinsip integritas akademik dan etika ilmiah yang berlaku di Program Studi S1 Informatika Telkom University, Kelompok <strong>lancar</strong> menyatakan bahwa kami memanfaatkan alat kecerdasan buatan (<em>Generative AI Tools</em>) semata-mata sebagai <strong>sarana konsultasi teknis, pengecekan sintaksis, dan asistensi penanganan galat (<em>debugging</em>)</strong>, serupa dengan fungsi dokumentasi daring atau forum pemrograman.</p>
+<p>Perumusan ide, logika pemrosesan data terdistribusi PySpark, eksekusi kode, interpretasi statistik, dan penulisan laporan analitis dilakukan serta dipahami secara mandiri oleh anggota tim.</p>
+<p>Berikut rincian transparansi penggunaan AI generatif:</p>
+<h4>1. Identitas Alat AI yang Digunakan</h4>
+<ul>
+<li><strong>Nama Model / Alat</strong>: ChatGPT (OpenAI) &amp; Gemini (Google)</li>
+<li><strong>Tujuan Penggunaan</strong>: Konsultasi sintaks Python/PySpark, referensi dokumentasi fungsi, dan penanganan pesan kesalahan (<em>debugging</em>).</li>
+<li><strong>Pengguna</strong>: Yukie Ramadhani Kiyoshi &amp; Irham Muhammad Hamzah (Kelompok: lancar)</li>
+</ul>
+<h4>2. Rincian Pemanfaatan AI per Tahapan Proyek</h4>
+<table>
+<thead>
+<tr>
+<th>Tahapan Proyek</th>
+<th>Tujuan &amp; Bentuk Bantuan AI</th>
+<th>Bagian / Modul Terkait</th>
+<th>Cara Mahasiswa Mengerjakan &amp; Memverifikasi Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tahap 1: Setup &amp; Ingestion</strong></td>
+<td>Konsultasi resolusi kendala kompatibilitas Java runtime di macOS Apple Silicon dan format penulisan skema StructType eksplisit PySpark.</td>
+<td><code>notebooks/01_ingestion.ipynb</code> &amp; <code>requirements.txt</code></td>
+<td>Mahasiswa mengonfigurasi <code>JAVA_HOME</code> secara mandiri, menjalankan <code>spark.range(10).show()</code> di JupyterLab lokal, dan memverifikasi kesesuaian tipe kolom dari data mentah CSV NASA FIRMS.</td>
+</tr>
+<tr>
+<td><strong>Tahap 2: Profiling &amp; Arsitektur</strong></td>
+<td>Referensi sintaks markdown/Mermaid untuk visualisasi bagan alur pipeline arsitektur data.</td>
+<td><code>notebooks/02_profile_architecture.ipynb</code></td>
+<td>Mahasiswa merumuskan perbandingan SQL vs NoSQL dan argumen Lakehouse berdasarkan materi perkuliahan, serta mengecek nilai unik kolom kategori (<code>confidence</code>, <code>type</code>).</td>
+</tr>
+<tr>
+<td><strong>Tahap 3: EDA &amp; Visualisasi</strong></td>
+<td>Konsultasi sintaks parameter Matplotlib/Seaborn untuk rotasi label sumbu X dan pengaturan layout subplot.</td>
+<td><code>notebooks/03_eda.ipynb</code> &amp; folder <code>figures/</code></td>
+<td>Mahasiswa menyusun logika agregasi PySpark, memastikan tidak terjadi lonjakan memori (hanya data agregat kecil yang diplot), dan memvalidasi kebenaran angka puncak musiman.</td>
+</tr>
+<tr>
+<td><strong>Tahap 4: Preprocessing &amp; Quality</strong></td>
+<td>Diskusi pemilihan fungsi built-in PySpark (<code>when</code>, <code>col</code>, <code>between</code>) untuk filter rentang nilai koordinat.</td>
+<td><code>notebooks/04_preprocessing_quality.ipynb</code></td>
+<td>Mahasiswa memetakan batas koordinat kepulauan Indonesia secara manual, merancang 4 assertions Quality Gate, dan mengaudit tabel perubahan baris (4,53 juta menjadi 1,68 juta).</td>
+</tr>
+<tr>
+<td><strong>Tahap 5: PySpark SQL &amp; Timing</strong></td>
+<td>Pengecekan sintaks fungsi Window (<code>dense_rank</code>) pada PySpark SQL dan modul pewaktuan <code>time.perf_counter</code>.</td>
+<td><code>notebooks/05_pyspark_sql_timing.ipynb</code></td>
+<td>Mahasiswa menulis logika query SQL mandiri, menguji validasi kesetaraan hasil (DataFrame API minus Spark SQL menghasilkan 0 baris), dan mengukur variabilitas runtime 3x iterasi.</td>
+</tr>
+<tr>
+<td><strong>Tahap 6: Analisis Lanjutan</strong></td>
+<td>Konsultasi penulisan formula matematika LaTeX untuk normalisasi indeks musiman (MSI).</td>
+<td><code>notebooks/06_advanced_analysis.ipynb</code></td>
+<td>Mahasiswa menentukan ambang batas persentil P75 untuk kuadran risiko, mengidentifikasi 278 grid kritis, dan merumuskan analisis kebijakan penanganan karhutla.</td>
+</tr>
+<tr>
+<td><strong>Tahap 7 &amp; 8: Dokumentasi &amp; Deliverable</strong></td>
+<td>Pengecekan kerapian tata bahasa dan format tabel markdown pada draf laporan.</td>
+<td>Dokumen di folder <code>reports/</code> dan <code>README.md</code></td>
+<td>Mahasiswa menulis seluruh isi laporan, memverifikasi kesesuaian setiap angka terhadap output notebook, dan menyusun materi slide presentasi serta rekaman video.</td>
+</tr>
+</tbody>
+</table>
+<h4>3. Contoh Prompt Nyata yang Digunakan Mahasiswa</h4>
+<ol>
+<li><em>"Bagaimana cara setting environment PySpark 3.5 lokal di macOS arm64 agar tidak bentrok dengan versi Java (OpenJDK 17)?"</em></li>
+<li><em>"Berikan contoh sintaks PySpark untuk menyaring baris berdasarkan multiple condition latitude dan longitude menggunakan functions.when() dan col()."</em></li>
+<li><em>"Bagaimana sintaks Window spec di Spark SQL untuk dense_rank berdasarkan agregasi count data terpartisi kelompok pulau?"</em></li>
+<li><em>"Bantu atur format label tanggal pada grafik matplotlib agar tidak bertumpuk saat plotting 12 bulan."</em></li>
+</ol>
+<h4>4. Pernyataan Tanggung Jawab Akademik</h4>
+<p>Kelompok <strong>lancar</strong> (Yukie Ramadhani Kiyoshi &amp; Irham Muhammad Hamzah) menegaskan bahwa seluruh pekerjaan konseptual, penulisan kode PySpark, eksekusi komputasi pada perangkat lokal, pengolahan data riil NASA FIRMS, perumusan kesimpulan, serta pembuatan materi presentasi dilakukan secara langsung dan bertanggung jawab oleh kami berdua.</p>
+<p>Penggunaan AI generatif hanya diposisikan sebagai alat bantu sekunder untuk asistensi sintaksis dan pencarian referensi teknis. Seluruh kode, hasil numerik, dan analisis dalam berkas tugas ini dapat kami pertanggungjawabkan serta kami demonstrasikan secara tuntas.</p>
+<p>Bandung, 3 November 2026<br />
+Kelompok: <strong>lancar</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Anggota Tim 1</th>
+<th style="text-align: center;">Anggota Tim 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img src="ttd_yuki.png" height="70" alt="TTD Yukie Ramadhani Kiyoshi"><br></td>
+<td style="text-align: center;"><img src="ttd_irham.png" height="70" alt="TTD Irham Muhammad Hamzah"><br></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>YUKIE RAMADHANI KIYOSHI</strong></td>
+<td style="text-align: center;"><strong>IRHAM MUHAMMAD HAMZAH</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">NIM: 103012300093</td>
+<td style="text-align: center;">NIM: 103012330077</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
